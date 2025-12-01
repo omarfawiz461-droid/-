@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب العمر</title>
+    <meta name="description" content="موقع حساب العمر هوا الموقع الذي يحسب عمرك بدقه بالتاريخ الميلادي او الهجري ويمكنك مشاركة عمرك مع الاصدقاء وبألوان رائع جدا لذا هيا ادخل وجرب بنفسك" />
+<meta name="author" content="عمر فوزي فتحي">
+<meta name="keywords" content="omar,حساب العمر,كيف احسب العمر عمر,جوجل,ماهو حساب العمر,Google,2025,2026,معرفة العمرى,علامة استفهام,ايمن صفوات,العمرى,حساب العمر ,Age Calculator" />
+<link rel="shortcut icon" href="2.png" type="image/x-icon" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary-blue: #4A90E2;
+--dark-blue: #2C3E50;
+--light-blue: #87CEEB;
+--orange: #FF8C42;
+--light-orange: #FFB347;
+--purple: #8A2BE2;
+--light-purple: #BA55D3;
+--red: #FF6B6B;
+--light-red: #FF9999;
+--green: #2ECC71;
+--light-green: #58D68D;
+--white: #FFFFFF;
+--light-gray: #F5F5F5;
+--dark-gray: #333333;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, var(--light-blue), var(--purple));
+color: var(--dark-gray);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 20px;
+}
+
+/* تصميم الهيدر */
+header {
+background: rgba(255, 255, 255, 0.9);
+border-radius: 15px;
+padding: 15px 20px;
+margin-bottom: 20px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+display: flex;
+align-items: center;
+}
+
+.logo i {
+font-size: 28px;
+color: var(--primary-blue);
+margin-left: 10px;
+}
+
+.logo h1 {
+font-size: 24px;
+color: var(--dark-blue);
+}
+
+.menu-btn {
+background: none;
+border: none;
+font-size: 24px;
+color: var(--dark-blue);
+cursor: pointer;
+}
+
+/* تصميم القائمة الجانبية */
+.sidebar {
+position: fixed;
+top: 0;
+right: -300px;
+width: 300px;
+height: 100vh;
+background: linear-gradient(180deg, var(--light-purple), var(--primary-blue));
+padding: 20px;
+transition: right 0.3s ease;
+z-index: 1000;
+box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.active {
+right: 0;
+}
+
+.sidebar-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 30px;
+padding-bottom: 15px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-header h2 {
+color: var(--white);
+}
+
+.close-btn {
+background: none;
+border: none;
+color: var(--white);
+font-size: 24px;
+cursor: pointer;
+}
+
+.sidebar-menu {
+list-style: none;
+}
+
+.sidebar-menu li {
+margin-bottom: 15px;
+}
+
+.sidebar-menu a {
+display: flex;
+align-items: center;
+color: var(--white);
+text-decoration: none;
+font-size: 18px;
+padding: 10px 15px;
+border-radius: 10px;
+transition: background 0.3s;
+}
+
+.sidebar-menu a:hover {
+background: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-menu i {
+margin-left: 10px;
+font-size: 20px;
+}
+
+/* تصميم الصفحات */
+.page {
+display: none;
+background: rgba(255, 255, 255, 0.95);
+border-radius: 15px;
+padding: 25px;
+margin-bottom: 20px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.page-header {
+display: flex;
+align-items: center;
+margin-bottom: 20px;
+padding-bottom: 15px;
+border-bottom: 2px solid var(--light-gray);
+}
+
+.back-btn {
+background: none;
+border: none;
+font-size: 20px;
+color: var(--primary-blue);
+margin-left: 15px;
+cursor: pointer;
+}
+
+.page-title {
+font-size: 22px;
+color: var(--dark-blue);
+}
+
+/* تصميم نموذج حساب العمر */
+.calculator-form {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.calendar-type {
+display: flex;
+gap: 15px;
+margin-bottom: 10px;
+}
+
+.calendar-btn {
+flex: 1;
+padding: 12px;
+border: none;
+border-radius: 10px;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+
+.calendar-btn.active {
+transform: scale(1.05);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.gregorian-btn {
+background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+color: white;
+}
+
+.hijri-btn {
+background: linear-gradient(135deg, var(--light-green), var(--green));
+color: white;
+}
+
+.input-group {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.input-row {
+display: flex;
+gap: 10px;
+}
+
+.input-field {
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+label {
+margin-bottom: 5px;
+font-weight: 500;
+color: var(--dark-gray);
+}
+
+input, select {
+padding: 12px 15px;
+border: 1px solid #ddd;
+border-radius: 10px;
+font-size: 16px;
+transition: border 0.3s;
+}
+
+input:focus, select:focus {
+outline: none;
+border-color: var(--primary-blue);
+}
+
+.calculate-btn {
+background: linear-gradient(135deg, var(--light-red), var(--red));
+color: white;
+border: none;
+padding: 15px;
+border-radius: 10px;
+font-size: 18px;
+font-weight: bold;
+cursor: pointer;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-top: 10px;
+}
+
+.calculate-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* تصميم صفحة النتيجة */
+.result-container {
+text-align: center;
+padding: 20px 0;
+}
+
+.age-display {
+font-size: 48px;
+font-weight: bold;
+color: var(--primary-blue);
+margin: 20px 0;
+}
+
+.age-details {
+display: flex;
+justify-content: space-around;
+margin: 30px 0;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.age-box {
+background: linear-gradient(135deg, var(--light-orange), var(--orange));
+color: white;
+padding: 20px;
+border-radius: 15px;
+min-width: 120px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.age-value {
+font-size: 32px;
+font-weight: bold;
+margin-bottom: 5px;
+}
+
+.age-label {
+font-size: 14px;
+}
+
+.joke-container {
+background: linear-gradient(135deg, var(--light-purple), var(--purple));
+color: white;
+padding: 20px;
+border-radius: 15px;
+margin: 30px 0;
+position: relative;
+overflow: hidden;
+}
+
+.joke-text {
+font-size: 18px;
+margin-bottom: 15px;
+min-height: 60px;
+}
+
+.joke-btn {
+background: rgba(255, 255, 255, 0.2);
+color: white;
+border: 1px solid rgba(255, 255, 255, 0.5);
+padding: 10px 20px;
+border-radius: 25px;
+cursor: pointer;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin: 0 auto;
+}
+
+.joke-btn:hover {
+background: rgba(255, 255, 255, 0.3);
+}
+
+.action-buttons {
+display: flex;
+gap: 15px;
+justify-content: center;
+flex-wrap: wrap;
+margin-top: 30px;
+}
+
+.action-btn {
+padding: 12px 25px;
+border: none;
+border-radius: 10px;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+min-width: 160px;
+}
+
+.share-btn {
+background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+color: white;
+}
+
+.new-calculation-btn {
+background: linear-gradient(135deg, var(--light-green), var(--green));
+color: white;
+}
+
+.action-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* تصميم صفحة التواريخ المحفوظة */
+.history-list {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.history-item {
+background: var(--light-gray);
+padding: 15px;
+border-radius: 10px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition: all 0.3s;
+}
+
+.history-item:hover {
+transform: translateX(-5px);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.history-date {
+font-weight: bold;
+color: var(--dark-blue);
+}
+
+.history-age {
+color: var(--primary-blue);
+font-weight: bold;
+}
+
+.history-actions {
+display: flex;
+gap: 10px;
+}
+
+.history-btn {
+background: none;
+border: none;
+font-size: 18px;
+cursor: pointer;
+padding: 5px;
+border-radius: 5px;
+transition: all 0.3s;
+}
+
+.view-btn {
+color: var(--primary-blue);
+}
+
+.delete-btn {
+color: var(--red);
+}
+
+/* تصميم صفحة الإعدادات */
+.settings-group {
+margin-bottom: 30px;
+}
+
+.settings-title {
+font-size: 20px;
+margin-bottom: 15px;
+color: var(--dark-blue);
+padding-bottom: 10px;
+border-bottom: 1px solid var(--light-gray);
+}
+
+.settings-option {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 0;
+border-bottom: 1px solid var(--light-gray);
+}
+
+.settings-label {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.settings-label i {
+font-size: 20px;
+color: var(--primary-blue);
+}
+
+.toggle-switch {
+position: relative;
+display: inline-block;
+width: 60px;
+height: 30px;
+}
+
+.toggle-switch input {
+opacity: 0;
+width: 0;
+height: 0;
+}
+
+.slider {
+position: absolute;
+cursor: pointer;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: #ccc;
+transition: .4s;
+border-radius: 34px;
+}
+
+.slider:before {
+position: absolute;
+content: "";
+height: 22px;
+width: 22px;
+left: 4px;
+bottom: 4px;
+background-color: white;
+transition: .4s;
+border-radius: 50%;
+}
+
+input:checked + .slider {
+background-color: var(--primary-blue);
+}
+
+input:checked + .slider:before {
+transform: translateX(30px);
+}
+
+.language-select {
+padding: 10px 15px;
+border-radius: 10px;
+border: 1px solid #ddd;
+font-size: 16px;
+width: 200px;
+}
+
+.color-options {
+display: flex;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.color-option {
+width: 50px;
+height: 50px;
+border-radius: 10px;
+cursor: pointer;
+transition: all 0.3s;
+border: 3px solid transparent;
+}
+
+.color-option.active {
+border-color: var(--dark-gray);
+transform: scale(1.1);
+}
+
+.color-blue {
+background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+}
+
+.color-orange {
+background: linear-gradient(135deg, var(--light-orange), var(--orange));
+}
+
+.color-purple {
+background: linear-gradient(135deg, var(--light-purple), var(--purple));
+}
+
+.color-red {
+background: linear-gradient(135deg, var(--light-red), var(--red));
+}
+
+.color-green {
+background: linear-gradient(135deg, var(--light-green), var(--green));
+}
+
+/* تصميم رسالة الترحيب */
+.welcome-message {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 2000;
+opacity: 0;
+visibility: hidden;
+transition: all 0.5s;
+}
+
+.welcome-message.active {
+opacity: 1;
+visibility: visible;
+}
+
+.welcome-content {
+background: linear-gradient(135deg, var(--light-purple), var(--primary-blue));
+color: white;
+padding: 30px;
+border-radius: 20px;
+max-width: 500px;
+width: 90%;
+text-align: center;
+transform: scale(0.7);
+transition: transform 0.5s;
+}
+
+.welcome-message.active .welcome-content {
+transform: scale(1);
+}
+
+.welcome-title {
+font-size: 28px;
+margin-bottom: 15px;
+}
+
+.welcome-text {
+font-size: 18px;
+margin-bottom: 25px;
+line-height: 1.6;
+}
+
+.close-welcome {
+background: rgba(255, 255, 255, 0.2);
+color: white;
+border: 1px solid rgba(255, 255, 255, 0.5);
+padding: 12px 30px;
+border-radius: 25px;
+font-size: 16px;
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.close-welcome:hover {
+background: rgba(255, 255, 255, 0.3);
+}
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+.age-details {
+flex-direction: column;
+align-items: center;
+}
+
+.age-box {
+width: 100%;
+max-width: 200px;
+}
+
+.action-buttons {
+flex-direction: column;
+}
+
+.action-btn {
+width: 100%;
+}
+
+.input-row {
+flex-direction: column;
+}
+
+.page-header {
+flex-direction: column;
+align-items: flex-start;
+}
+
+.back-btn {
+margin-left: 0;
+margin-bottom: 10px;
+}
+}
+
+@media (max-width: 480px) {
+.container {
+padding: 10px;
+}
+
+header {
+padding: 10px 15px;
+}
+
+.logo h1 {
+font-size: 20px;
+}
+
+.page {
+padding: 15px;
+}
+
+.age-display {
+font-size: 36px;
+}
+
+.age-value {
+font-size: 28px;
+}
+}
+</style>
+</head>
+<body>
+<!-- رسالة الترحيب -->
+<div class="welcome-message active">
+<div class="welcome-content">
+<h2 class="welcome-title">مرحباً بك في تطبيق حساب العمر! 👋</h2>
+<p class="welcome-text">
+"العمر مجرد رقم... لكنه رقم يخبرنا كم مرة دارت الأرض حول الشمس منذ أن ولدت! 😄"
+</p>
+<button class="close-welcome">ابدأ الآن</button>
+</div>
+</div>
+
+<!-- القائمة الجانبية -->
+<div class="sidebar">
+<div class="sidebar-header">
+<h2>القائمة</h2>
+<button class="close-btn"><i class="fas fa-times"></i></button>
+</div>
+<ul class="sidebar-menu">
+<li><a href="#" data-page="calculator"><i class="fas fa-calculator"></i> حساب العمر</a></li>
+<li><a href="#" data-page="history"><i class="fas fa-history"></i> التواريخ المحفوظة</a></li>
+<li><a href="#" data-page="settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+<li><a href="#" id="share-app-btn"><i class="fas fa-share-alt"></i> مشاركة التطبيق</a></li>
+<li><a href="#" id="about-btn"><i class="fas fa-info-circle"></i> حول التطبيق</a></li>
+</ul>
+</div>
+
+<div class="container">
+<!-- الهيدر -->
+<header>
+<div class="logo">
+<i class="fas fa-birthday-cake"></i>
+<h1>حساب العمر</h1>
+</div>
+<button class="menu-btn"><i class="fas fa-bars"></i></button>
+</header>
+
+<!-- صفحة حاسبة العمر -->
+<div class="page active" id="calculator">
+<div class="page-header">
+<h2 class="page-title">حساب العمر</h2>
+</div>
+
+<div class="calculator-form">
+<div class="calendar-type">
+<button class="calendar-btn gregorian-btn active" data-type="gregorian">
+<i class="fas fa-calendar-alt"></i> الميلادي
+</button>
+<button class="calendar-btn hijri-btn" data-type="hijri">
+<i class="fas fa-moon"></i> الهجري
+</button>
+</div>
+
+<div class="input-group">
+<div class="input-row">
+<div class="input-field">
+<label for="day">اليوم</label>
+<input type="number" id="day" min="1" max="31" placeholder="يوم">
+</div>
+<div class="input-field">
+<label for="month">الشهر</label>
+<select id="month">
+<option value="1">يناير</option>
+<option value="2">فبراير</option>
+<option value="3">مارس</option>
+<option value="4">أبريل</option>
+<option value="5">مايو</option>
+<option value="6">يونيو</option>
+<option value="7">يوليو</option>
+<option value="8">أغسطس</option>
+<option value="9">سبتمبر</option>
+<option value="10">أكتوبر</option>
+<option value="11">نوفمبر</option>
+<option value="12">ديسمبر</option>
+</select>
+</div>
+<div class="input-field">
+<label for="year">السنة</label>
+<input type="number" id="year" min="1900" max="2023" placeholder="سنة">
+</div>
+</div>
+</div>
+
+<button class="calculate-btn">
+<i class="fas fa-calculator"></i> احسب العمر
+</button>
+</div>
+</div>
+
+<!-- صفحة نتيجة حساب العمر -->
+<div class="page" id="result">
+<div class="page-header">
+<button class="back-btn"><i class="fas fa-arrow-right"></i></button>
+<h2 class="page-title">نتيجة حساب العمر</h2>
+</div>
+
+<div class="result-container">
+<div class="age-display" id="age-display">
+--
+</div>
+
+<div class="age-details">
+<div class="age-box">
+<div class="age-value" id="years">
+--
+</div>
+<div class="age-label">
+سنة
+</div>
+</div>
+<div class="age-box">
+<div class="age-value" id="months">
+--
+</div>
+<div class="age-label">
+شهر
+</div>
+</div>
+<div class="age-box">
+<div class="age-value" id="days">
+--
+</div>
+<div class="age-label">
+يوم
+</div>
+</div>
+</div>
+
+<div class="joke-container">
+<p class="joke-text" id="joke-text">
+انقر على الزر لرؤية نكتة مضحكة!
+</p>
+<button class="joke-btn" id="joke-btn">
+<i class="fas fa-laugh"></i> نكتة جديدة
+</button>
+</div>
+
+<div class="action-buttons">
+<button class="action-btn share-btn" id="share-age-btn">
+<i class="fas fa-share"></i> مشاركة العمر
+</button>
+<button class="action-btn new-calculation-btn" id="new-calculation-btn">
+<i class="fas fa-calculator"></i> حساب جديد
+</button>
+</div>
+</div>
+</div>
+
+<!-- صفحة التواريخ المحفوظة -->
+<div class="page" id="history">
+<div class="page-header">
+<button class="back-btn"><i class="fas fa-arrow-right"></i></button>
+<h2 class="page-title">التواريخ المحفوظة</h2>
+</div>
+
+<div class="history-list" id="history-list">
+<!-- سيتم إضافة التواريخ المحفوظة هنا ديناميكياً -->
+</div>
+</div>
+
+<!-- صفحة الإعدادات -->
+<div class="page" id="settings">
+<div class="page-header">
+<button class="back-btn"><i class="fas fa-arrow-right"></i></button>
+<h2 class="page-title">الإعدادات</h2>
+</div>
+
+<div class="settings-group">
+<h3 class="settings-title">المظهر</h3>
+
+<div class="settings-option">
+<div class="settings-label">
+<i class="fas fa-palette"></i>
+<span>اللون الأساسي</span>
+</div>
+<div class="color-options">
+<div class="color-option color-blue active" data-color="blue"></div>
+<div class="color-option color-orange" data-color="orange"></div>
+<div class="color-option color-purple" data-color="purple"></div>
+<div class="color-option color-red" data-color="red"></div>
+<div class="color-option color-green" data-color="green"></div>
+</div>
+</div>
+
+<div class="settings-option">
+<div class="settings-label">
+<i class="fas fa-moon"></i>
+<span>الوضع الليلي</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="dark-mode">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="settings-group">
+<h3 class="settings-title">اللغة</h3>
+
+<div class="settings-option">
+<div class="settings-label">
+<i class="fas fa-language"></i>
+<span>لغة التطبيق</span>
+</div>
+<select class="language-select" id="language-select">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+</select>
+</div>
+</div>
+
+<div class="settings-group">
+<h3 class="settings-title">عام</h3>
+
+<div class="settings-option">
+<div class="settings-label">
+<i class="fas fa-bell"></i>
+<span>التنبيهات</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="notifications" checked>
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="settings-option">
+<div class="settings-label">
+<i class="fas fa-save"></i>
+<span>حفظ التواريخ تلقائياً</span>
+</div>
+<label class="toggle-switch">
+<input type="checkbox" id="auto-save" checked>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// بيانات التطبيق
+const jokes = [
+"لماذا لا يثق الرياضيون بالعدد 1؟ لأنه أولي!",
+"ما هو الحيوان الذي يحسب عمره؟ السلحفاة، لأنها تحمل آلة حاسبة على ظهرها!",
+"قال الطبيب للمريض: عمرك بيقول إنك أصغر من سنك! المريض: طب والتحاليل؟ الطبيب: لا، عمرك على الفيسبوك!",
+"سمعت أن العمر مجرد رقم، لكن بطاقتي الشخصية تقول إنه كلمة سر!",
+"لماذا لا يستخدم العجائز الهواتف الذكية؟ لأنهم يفضلون أن يكون عمرهم سراً!",
+"سأل الطبيب المريض: كم عمرك؟ فأجاب: أنا في سن لا أستطيع الكذب فيه، ولا أتذكر الحقيقة!",
+"العمر مثل البصل، كلما تقدمت في العمر، زادت طبقاتك... وزادت دموع من حولك عندما تقشر!",
+"أتعرف ما هو الفرق بين العمر والتاريخ؟ العمر يمر ببطء، والتاريخ يكتبه المنتصرون!",
+"قال الرجل العجوز: عمري 80 سنة، 40 سنة منها قضيتها في النوم! فقيل له: إذن عمرك الحقيقي 40 سنة!",
+"لماذا لا يخاف الوقت من أحد؟ لأنه يعرف أن الجميع سيعملون حسب عمره في النهاية!"
+];
+
+// العناصر الأساسية في DOM
+const menuBtn = document.querySelector('.menu-btn');
+const sidebar = document.querySelector('.sidebar');
+const closeBtn = document.querySelector('.close-btn');
+const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+const pages = document.querySelectorAll('.page');
+const backBtns = document.querySelectorAll('.back-btn');
+const welcomeMessage = document.querySelector('.welcome-message');
+const closeWelcome = document.querySelector('.close-welcome');
+
+// عناصر حاسبة العمر
+const calendarBtns = document.querySelectorAll('.calendar-btn');
+const calculateBtn = document.querySelector('.calculate-btn');
+const dayInput = document.getElementById('day');
+const monthSelect = document.getElementById('month');
+const yearInput = document.getElementById('year');
+
+// عناصر صفحة النتيجة
+const ageDisplay = document.getElementById('age-display');
+const yearsDisplay = document.getElementById('years');
+const monthsDisplay = document.getElementById('months');
+const daysDisplay = document.getElementById('days');
+const jokeText = document.getElementById('joke-text');
+const jokeBtn = document.getElementById('joke-btn');
+const shareAgeBtn = document.getElementById('share-age-btn');
+const newCalculationBtn = document.getElementById('new-calculation-btn');
+
+// عناصر الإعدادات
+const colorOptions = document.querySelectorAll('.color-option');
+const darkModeToggle = document.getElementById('dark-mode');
+const languageSelect = document.getElementById('language-select');
+const notificationsToggle = document.getElementById('notifications');
+const autoSaveToggle = document.getElementById('auto-save');
+
+// عناصر التواريخ المحفوظة
+const historyList = document.getElementById('history-list');
+
+// المتغيرات العامة
+let currentCalendarType = 'gregorian';
+let currentColorTheme = 'blue';
+let savedDates = JSON.parse(localStorage.getItem('ageCalculatorDates')) || [];
+
+// تهيئة التطبيق
+function initApp() {
+// تحميل التواريخ المحفوظة
+loadSavedDates();
+
+// تعيين النكتة الأولى
+showRandomJoke();
+
+// إضافة مستمعي الأحداث
+addEventListeners();
+}
+
+// إضافة مستمعي الأحداث
+function addEventListeners() {
+// القائمة الجانبية
+menuBtn.addEventListener('click', toggleSidebar);
+closeBtn.addEventListener('click', toggleSidebar);
+
+// إغلاق رسالة الترحيب
+closeWelcome.addEventListener('click', () => {
+welcomeMessage.classList.remove('active');
+});
+
+// روابط القائمة الجانبية
+sidebarLinks.forEach(link => {
+link.addEventListener('click', (e) => {
+e.preventDefault();
+const pageId = link.getAttribute('data-page');
+if (pageId) {
+showPage(pageId);
+toggleSidebar();
+} else if (link.id === 'share-app-btn') {
+shareApp();
+}
+});
+});
+
+// أزرار العودة
+backBtns.forEach(btn => {
+btn.addEventListener('click',
+() => {
+showPage('calculator');
+});
+});
+
+// أزرار نوع التقويم
+calendarBtns.forEach(btn => {
+btn.addEventListener('click',
+() => {
+calendarBtns.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+currentCalendarType = btn.getAttribute('data-type');
+updateCalendarInputs();
+});
+});
+
+// زر حساب العمر
+calculateBtn.addEventListener('click', calculateAge);
+
+// زر النكتة الجديدة
+jokeBtn.addEventListener('click', showRandomJoke);
+
+// زر مشاركة العمر
+shareAgeBtn.addEventListener('click', shareAge);
+
+// زر حساب جديد
+newCalculationBtn.addEventListener('click', () => {
+showPage('calculator');
+});
+
+// خيارات الألوان
+colorOptions.forEach(option => {
+option.addEventListener('click',
+() => {
+colorOptions.forEach(opt => opt.classList.remove('active'));
+option.classList.add('active');
+currentColorTheme = option.getAttribute('data-color');
+applyColorTheme();
+});
+});
+
+// تبديل الوضع الليلي
+darkModeToggle.addEventListener('change', toggleDarkMode);
+
+// تغيير اللغة
+languageSelect.addEventListener('change', changeLanguage);
+}
+
+// تبديل القائمة الجانبية
+function toggleSidebar() {
+sidebar.classList.toggle('active');
+}
+
+// عرض صفحة محددة
+function showPage(pageId) {
+pages.forEach(page => {
+page.classList.remove('active');
+});
+document.getElementById(pageId).classList.add('active');
+}
+
+// تحديث حقول الإدخال بناءً على نوع التقويم
+function updateCalendarInputs() {
+if (currentCalendarType === 'hijri') {
+// تحديث شهور التقويم الهجري
+monthSelect.innerHTML = `
+<option value="1">محرم</option>
+<option value="2">صفر</option>
+<option value="3">ربيع الأول</option>
+<option value="4">ربيع الثاني</option>
+<option value="5">جمادى الأولى</option>
+<option value="6">جمادى الآخرة</option>
+<option value="7">رجب</option>
+<option value="8">شعبان</option>
+<option value="9">رمضان</option>
+<option value="10">شوال</option>
+<option value="11">ذو القعدة</option>
+<option value="12">ذو الحجة</option>
+`;
+yearInput.placeholder = "سنة هجرية";
+yearInput.min = "1300";
+yearInput.max = "1445";
+} else {
+// تحديث شهور التقويم الميلادي
+monthSelect.innerHTML = `
+<option value="1">يناير</option>
+<option value="2">فبراير</option>
+<option value="3">مارس</option>
+<option value="4">أبريل</option>
+<option value="5">مايو</option>
+<option value="6">يونيو</option>
+<option value="7">يوليو</option>
+<option value="8">أغسطس</option>
+<option value="9">سبتمبر</option>
+<option value="10">أكتوبر</option>
+<option value="11">نوفمبر</option>
+<option value="12">ديسمبر</option>
+`;
+yearInput.placeholder = "سنة ميلادية";
+yearInput.min = "1900";
+yearInput.max = "2023";
+}
+}
+
+// حساب العمر
+function calculateAge() {
+const day = parseInt(dayInput.value);
+const month = parseInt(monthSelect.value);
+const year = parseInt(yearInput.value);
+
+// التحقق من صحة البيانات
+if (!day || !month || !year) {
+alert('يرجى إدخال تاريخ ميلاد صحيح');
+return;
+}
+
+let birthDate,
+today,
+age;
+
+if (currentCalendarType === 'gregorian') {
+// حساب العمر بالتقويم الميلادي
+birthDate = new Date(year, month - 1, day);
+today = new Date();
+
+// التحقق من صحة التاريخ
+if (birthDate > today) {
+alert('لا يمكن أن يكون تاريخ الميلاد في المستقبل!');
+return;
+}
+
+age = calculateAgeFromDate(birthDate, today);
+} else {
+// حساب العمر بالتقويم الهجري (محاكاة)
+// في التطبيق الحقيقي، يمكن استخدام مكتبة للتحويل بين التقويمين
+age = calculateHijriAge(day, month, year);
+}
+
+// عرض النتيجة
+displayAgeResult(age);
+
+// حفظ التاريخ إذا كان الخيار مفعلاً
+if (autoSaveToggle.checked) {
+saveDate(day, month, year, age);
+}
+
+// الانتقال إلى صفحة النتيجة
+showPage('result');
+}
+
+// حساب العمر من تاريخ ميلاد (الميلادي)
+function calculateAgeFromDate(birthDate, today) {
+let years = today.getFullYear() - birthDate.getFullYear();
+let months = today.getMonth() - birthDate.getMonth();
+let days = today.getDate() - birthDate.getDate();
+
+if (days < 0) {
+months--;
+// الحصول على عدد أيام الشهر السابق
+const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+days += lastMonth.getDate();
+}
+
+if (months < 0) {
+years--;
+months += 12;
+}
+
+return {
+years,
+months,
+days
+};
+}
+
+// حساب العمر بالتقويم الهجري (محاكاة)
+function calculateHijriAge(day, month, year) {
+// هذه محاكاة بسيطة، في التطبيق الحقيقي يمكن استخدام مكتبة للتحويل الدقيق
+const today = new Date();
+const hijriToday = {
+year: 1445,
+// مثال (يجب حسابها بدقة)
+month: 2,
+// مثال
+day: 15 // مثال
+};
+
+let years = hijriToday.year - year;
+let months = hijriToday.month - month;
+let days = hijriToday.day - day;
+
+if (days < 0) {
+months--;
+days += 30; // افتراض أن الشهر الهجري 30 يوم
+}
+
+if (months < 0) {
+years--;
+months += 12;
+}
+
+return {
+years,
+months,
+days
+};
+}
+
+// عرض نتيجة حساب العمر
+function displayAgeResult(age) {
+ageDisplay.textContent = `${age.years} سنة`;
+yearsDisplay.textContent = age.years;
+monthsDisplay.textContent = age.months;
+daysDisplay.textContent = age.days;
+}
+
+// عرض نكتة عشوائية
+function showRandomJoke() {
+const randomIndex = Math.floor(Math.random() * jokes.length);
+jokeText.textContent = jokes[randomIndex];
+
+// إضافة أنيميشن بسيطة
+jokeText.style.opacity = '0';
+setTimeout(() => {
+jokeText.style.transition = 'opacity 0.5s';
+jokeText.style.opacity = '1';
+}, 100);
+}
+
+// حفظ التاريخ
+function saveDate(day, month, year, age) {
+const dateEntry = {
+day,
+month,
+year,
+calendarType: currentCalendarType,
+age,
+timestamp: new Date().toISOString()
+};
+
+savedDates.unshift(dateEntry);
+
+// حفظ في localStorage
+localStorage.setItem('ageCalculatorDates', JSON.stringify(savedDates));
+
+// تحديث القائمة
+loadSavedDates();
+}
+
+// تحميل التواريخ المحفوظة
+function loadSavedDates() {
+historyList.innerHTML = '';
+
+if (savedDates.length === 0) {
+historyList.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد تواريخ محفوظة بعد</p>';
+return;
+}
+
+savedDates.forEach((date, index) => {
+const monthNames = currentCalendarType === 'gregorian'
+? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']: ['محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+
+const historyItem = document.createElement('div');
+historyItem.className = 'history-item';
+historyItem.innerHTML = `
+<div>
+<div class="history-date">${date.day} ${monthNames[date.month - 1]} ${date.year}</div>
+<div class="history-age">العمر: ${date.age.years} سنة, ${date.age.months} شهر, ${date.age.days} يوم</div>
+</div>
+<div class="history-actions">
+<button class="history-btn view-btn" data-index="${index}">
+<i class="fas fa-eye"></i>
+</button>
+<button class="history-btn delete-btn" data-index="${index}">
+<i class="fas fa-trash"></i>
+</button>
+</div>
+`;
+
+historyList.appendChild(historyItem);
+});
+
+// إضافة مستمعي الأحداث للأزرار
+document.querySelectorAll('.view-btn').forEach(btn => {
+btn.addEventListener('click', (e) => {
+const index = e.currentTarget.getAttribute('data-index');
+viewSavedDate(index);
+});
+});
+
+document.querySelectorAll('.delete-btn').forEach(btn => {
+btn.addEventListener('click', (e) => {
+const index = e.currentTarget.getAttribute('data-index');
+deleteSavedDate(index);
+});
+});
+}
+
+// عرض تاريخ محفوظ
+function viewSavedDate(index) {
+const date = savedDates[index];
+
+// تعيين نوع التقويم
+calendarBtns.forEach(btn => btn.classList.remove('active'));
+document.querySelector(`.calendar-btn[data-type="${date.calendarType}"]`).classList.add('active');
+currentCalendarType = date.calendarType;
+updateCalendarInputs();
+
+// تعيين القيم
+dayInput.value = date.day;
+monthSelect.value = date.month;
+yearInput.value = date.year;
+
+// حساب العمر وعرض النتيجة
+displayAgeResult(date.age);
+showPage('result');
+}
+
+// حذف تاريخ محفوظ
+function deleteSavedDate(index) {
+if (confirm('هل أنت متأكد من حذف هذا التاريخ؟')) {
+savedDates.splice(index, 1);
+localStorage.setItem('ageCalculatorDates', JSON.stringify(savedDates));
+loadSavedDates();
+}
+}
+
+// مشاركة العمر
+function shareAge() {
+const ageText = `عمرى هو ${yearsDisplay.textContent} سنة و ${monthsDisplay.textContent} شهر و ${daysDisplay.textContent} يوم! 🎉`;
+
+if (navigator.share) {
+navigator.share({
+title: 'حساب العمر',
+text: ageText,
+url: window.location.href
+});
+} else {
+// نسخ إلى الحافظة
+navigator.clipboard.writeText(ageText).then(() => {
+alert('تم نسخ العمر إلى الحافظة!');
+});
+}
+}
+
+// مشاركة التطبيق
+function shareApp() {
+const appUrl = window.location.href;
+const shareText = 'جرب تطبيق حساب العمر الرائع!';
+
+if (navigator.share) {
+navigator.share({
+title: 'حساب العمر',
+text: shareText,
+url: appUrl
+});
+} else {
+// نسخ الرابط
+navigator.clipboard.writeText(`${shareText} ${appUrl}`).then(() => {
+alert('تم نسخ رابط التطبيق إلى الحافظة!');
+});
+}
+}
+
+// تطبيق سمة الألوان
+function applyColorTheme() {
+// في التطبيق الحقيقي، يمكن تغيير CSS variables بناءً على السمة المختارة
+document.documentElement.style.setProperty('--primary-blue', getColorValue(currentColorTheme, 'primary'));
+document.documentElement.style.setProperty('--light-blue', getColorValue(currentColorTheme, 'light'));
+}
+
+// الحصول على قيمة اللون بناءً على السمة
+function getColorValue(theme, type) {
+const colors = {
+blue: {
+primary: '#4A90E2',
+light: '#87CEEB'
+},
+orange: {
+primary: '#FF8C42',
+light: '#FFB347'
+},
+purple: {
+primary: '#8A2BE2',
+light: '#BA55D3'
+},
+red: {
+primary: '#FF6B6B',
+light: '#FF9999'
+},
+green: {
+primary: '#2ECC71',
+light: '#58D68D'
+}
+};
+
+return colors[theme][type];
+}
+
+// تبديل الوضع الليلي
+function toggleDarkMode() {
+document.body.classList.toggle('dark-mode');
+// في التطبيق الحقيقي، يمكن تغيير جميع الألوان للوضع الليلي
+}
+
+// تغيير اللغة
+function changeLanguage() {
+const selectedLang = languageSelect.value;
+// في التطبيق الحقيقي، يمكن تحميل ملفات الترجمة المناسبة
+alert(`سيتم تغيير اللغة إلى ${selectedLang === 'ar' ? 'العربية': selectedLang} في الإصدار القادم`);
+}
+
+// بدء التطبيق
+initApp();
+</script>
+</body>
+</html>
